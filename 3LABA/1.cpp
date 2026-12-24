@@ -2,7 +2,7 @@
 #include <windows.h>
 using namespace std;
 
-int maxOfThree(int a,int b, int c){
+int maxOfThree(int& a, int& b, int& c){
 
     int maxValue = a;
 
@@ -13,34 +13,41 @@ int maxOfThree(int a,int b, int c){
         maxValue = c;
     }
 
-    return maxValue;
+    cout << "Наибольшее число: " << maxValue << endl;
+
+    return 0;
 }
 
-int main(){
-
-    SetConsoleOutputCP(CP_UTF8);
-
-    int a, b, c;
+bool enteringValues(int& a, int& b, int& c){
 
     cout << "Введите число a: "; 
     if (!(cin >> a)){
         cout << "Введено неверное значени!"; 
-        return 1;
+        return false;
     }
 
     cout << "Введите число b: "; 
     if (!(cin >> b)){
         cout << "Введено неверное значени!"; 
-        return 1;
+        return false;
     }
 
     cout << "Введите число c: "; 
     if (!(cin >> c)){
         cout << "Введено неверное значени!"; 
-        return 1;
+        return false;
     }
-    
-    cout << "Наибольшее число: " << maxOfThree(a,b,c) << endl;
-    
+    return true;
+}
+
+int main(){
+
+    int a, b, c;
+
+    SetConsoleOutputCP(CP_UTF8);
+
+    if (!(enteringValues(a, b, c))) return 1;
+    maxOfThree(a, b, c);
+
     return 0;
 }
